@@ -21,8 +21,8 @@ jobs:
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v2
 
-      - name: Start SUT
-        run: java -jar artifacts/app-replan-delivery.jar &
-
-      - name: Run tests
-        run: ./gradlew test --info -Dselenide.headless=true
+      - name: Start SUT and run tests
+        run: |
+          java -jar artifacts/app-replan-delivery.jar &
+          timeout 60 bash -c 'until curl -s http://localhost:9999 > /dev/null; do sleep 2; done'
+          ./gradlew test --info -Dselenide.headless=true

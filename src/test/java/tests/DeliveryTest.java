@@ -21,7 +21,7 @@ public class DeliveryTest {
     private void fillForm(DeliveryInfo info) {
         $("[data-test-id=city] input").setValue(info.getCity());
 
-        // Чистим поле 
+        // Чистим поле
         $("[data-test-id=date] input").sendKeys(Keys.chord(Keys.CONTROL, "a"), "");
         $("[data-test-id=date] input").setValue(info.getDate());
 
