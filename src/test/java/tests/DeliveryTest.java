@@ -21,9 +21,10 @@ public class DeliveryTest {
     private void fillForm(DeliveryInfo info) {
         $("[data-test-id=city] input").setValue(info.getCity());
 
-        // Чистим поле
-        $("[data-test-id=date] input").sendKeys(Keys.chord(Keys.CONTROL, "a"), "");
-        $("[data-test-id=date] input").setValue(info.getDate());
+        // Чистим поле даты как на лекции: выделить (Shift+Home) + удалить (Backspace)
+        $("[data-test-id=date] input")
+                .press(Keys.chord(Keys.SHIFT, Keys.HOME), Keys.BACK_SPACE)
+                .setValue(info.getDate());
 
         $("[data-test-id=name] input").setValue(info.getName());
         $("[data-test-id=phone] input").setValue(info.getPhone());
@@ -36,22 +37,21 @@ public class DeliveryTest {
         DeliveryInfo info = DataGenerator.getDeliveryInfo();
         fillForm(info);
 
-        // Проверяем ПОЛНОЕ сообщение с датой, а не просто дату
         $("[data-test-id=success-notification]").shouldBe(visible)
                 .shouldHave(text("Встреча успешно запланирована на " + info.getDate()));
         $("[data-test-id=success-notification] .notification__content").click();
 
         String newDate = DataGenerator.getNewDate();
 
-        // Чистим поле даты так же — клавиатурой
-        $("[data-test-id=date] input").sendKeys(Keys.chord(Keys.CONTROL, "a"), "");
-        $("[data-test-id=date] input").setValue(newDate);
+        // Чистим поле даты 
+        $("[data-test-id=date] input")
+                .press(Keys.chord(Keys.SHIFT, Keys.HOME), Keys.BACK_SPACE)
+                .setValue(newDate);
         $("button[type='button']").click();
 
         SelenideElement replanButton = $("[data-test-id=replan-notification] .button__text");
         replanButton.shouldBe(visible).click();
 
-        // И здесь — полное сообщение с НОВОЙ датой
         $("[data-test-id=success-notification]").shouldBe(visible)
                 .shouldHave(text("Встреча успешно запланирована на " + newDate));
     }
