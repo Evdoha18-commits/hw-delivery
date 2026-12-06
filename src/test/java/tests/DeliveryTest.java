@@ -21,7 +21,6 @@ public class DeliveryTest {
     private void fillForm(DeliveryInfo info) {
         $("[data-test-id=city] input").setValue(info.getCity());
 
-        // Чистим поле даты как на лекции: выделить (Shift+Home) + удалить (Backspace)
         $("[data-test-id=date] input")
                 .press(Keys.chord(Keys.SHIFT, Keys.HOME), Keys.BACK_SPACE)
                 .setValue(info.getDate());
@@ -29,7 +28,10 @@ public class DeliveryTest {
         $("[data-test-id=name] input").setValue(info.getName());
         $("[data-test-id=phone] input").setValue(info.getPhone());
         $("[data-test-id=agreement]").click();
-        $("button[type='button']").click();
+
+        // Кнопка "Запланировать" — селектор спроектирован в DevTools:
+        // у кнопки нет data-test-id, поэтому матчим по уникальному тексту
+        $("button").filter(text("Запланировать")).click();
     }
 
     @Test
@@ -43,11 +45,12 @@ public class DeliveryTest {
 
         String newDate = DataGenerator.getNewDate();
 
-        // Чистим поле даты 
         $("[data-test-id=date] input")
                 .press(Keys.chord(Keys.SHIFT, Keys.HOME), Keys.BACK_SPACE)
                 .setValue(newDate);
-        $("button[type='button']").click();
+
+        // Тот же селектор кнопки
+        $("button").filter(text("Запланировать")).click();
 
         SelenideElement replanButton = $("[data-test-id=replan-notification] .button__text");
         replanButton.shouldBe(visible).click();
