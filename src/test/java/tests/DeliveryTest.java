@@ -19,11 +19,8 @@ public class DeliveryTest {
 
     private void fillForm(DeliveryInfo info) {
         $("[data-test-id=city] input").setValue(info.getCity());
-
-        // Чистим поле даты отдельно, потом вводим значение
         $("[data-test-id=date] input").clear();
         $("[data-test-id=date] input").setValue(info.getDate());
-
         $("[data-test-id=name] input").setValue(info.getName());
         $("[data-test-id=phone] input").setValue(info.getPhone());
         $("[data-test-id=agreement]").click();
@@ -35,22 +32,19 @@ public class DeliveryTest {
         DeliveryInfo info = DataGenerator.getDeliveryInfo();
         fillForm(info);
 
-        // Проверяем, что в уведомлении есть ПЕРВАЯ дата
-        $("[data-test-id=success-notification]").shouldHave(text(info.getDate()));
+        $("[data-test-id=success-notification]").shouldBe(visible)
+                .shouldHave(text(info.getDate()));
         $("[data-test-id=success-notification] .notification__content").click();
 
         String newDate = DataGenerator.getNewDate();
-
-        // Чистим поле даты отдельно, потом вводим новую
         $("[data-test-id=date] input").clear();
         $("[data-test-id=date] input").setValue(newDate);
-
         $("button[type='button']").click();
 
         SelenideElement replanButton = $("[data-test-id=replan-notification] .button__text");
         replanButton.shouldBe(visible).click();
 
-        // Проверяем, что в уведомлении есть ВТОРАЯ (новая) дата
-        $("[data-test-id=success-notification]").shouldHave(text(newDate));
+        $("[data-test-id=success-notification]").shouldBe(visible)
+                .shouldHave(text(newDate));
     }
 }

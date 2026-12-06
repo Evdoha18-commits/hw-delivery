@@ -18,6 +18,10 @@ dependencies {
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.30'
 }
 
+// кодировка файлов (если используете русский язык в файлах) — как в доке
+compileJava.options.encoding = "UTF-8"
+compileTestJava.options.encoding = "UTF-8"
+
 test {
     useJUnitPlatform()
     systemProperty 'file.encoding', 'UTF-8'
