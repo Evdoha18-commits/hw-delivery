@@ -29,9 +29,9 @@ public class DeliveryTest {
         $("[data-test-id=phone] input").setValue(info.getPhone());
         $("[data-test-id=agreement]").click();
 
-        // Кнопка "Запланировать" — селектор спроектирован в DevTools:
-        // у кнопки нет data-test-id, поэтому матчим по уникальному тексту
-        $("button").filter(text("Запланировать")).click();
+        // Кнопка "Запланировать": матчим по уникальному тексту
+        // $$ (коллекция) -> filter по тексту -> first -> click
+        $$("button").filter(text("Запланировать")).first().click();
     }
 
     @Test
@@ -49,8 +49,7 @@ public class DeliveryTest {
                 .press(Keys.chord(Keys.SHIFT, Keys.HOME), Keys.BACK_SPACE)
                 .setValue(newDate);
 
-        // Тот же селектор кнопки
-        $("button").filter(text("Запланировать")).click();
+        $$("button").filter(text("Запланировать")).first().click();
 
         SelenideElement replanButton = $("[data-test-id=replan-notification] .button__text");
         replanButton.shouldBe(visible).click();
